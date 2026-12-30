@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import Esfera from "./Esfera";
 
-const PUNTOS = ["#a78bfa", "#38bdf8", "#4ade80", "#fb923c", "#f4f4f5"];
+const COLORES = { anillos: "#8b8b93", punto: "#a78bfa", texto: "#f4f4f5", fondo: "#0a0a0b" };
+type Parte = keyof typeof COLORES;
 
 export default function Demo() {
   const zona = useRef<HTMLDivElement>(null);
@@ -10,7 +11,8 @@ export default function Demo() {
   const [anillos, setAnillos] = useState(11);
   const [grosor, setGrosor] = useState(16);
   const [velocidad, setVelocidad] = useState(1);
-  const [punto, setPunto] = useState(PUNTOS[0]);
+  const [color, setColor] = useState(COLORES);
+  const [copiado, setCopiado] = useState(false);
 
   // Lo que llevas bajado de la zona, de 0 a 1
   useEffect(() => {
@@ -23,11 +25,25 @@ export default function Demo() {
   }, []);
 
   const texto = nombre.trim() || "Tu nombre";
+  const copiar = async () => {
+    await navigator.clipboard.writeText(`<Esfera
+  anillos={${anillos}}
+  grosor={${grosor / 1000}}
+  velocidad={${velocidad}}
+  metal="${color.anillos}"
+  punto="${color.punto}"
+  style={{ height: "100vh", background: "${color.fondo}", color: "${color.texto}" }}
+>
+  <h1>${texto}</h1>
+</Esfera>`);
+    setCopiado(true); setTimeout(() => setCopiado(false), 1800);
+  };
   return (
     <main>
       <div ref={zona} className="zona">
         <div className="escena">
-          <Esfera avance={avance} anillos={anillos} grosor={grosor / 1000} velocidad={velocidad} punto={punto} style={{ height: "100%" }}>
+          <Esfera avance={avance} anillos={anillos} grosor={grosor / 1000} velocidad={velocidad} metal={color.anillos} punto={color.punto}
+            style={{ height: "100%", background: color.fondo, color: color.texto }}>
             <h1 style={{ fontSize: `min(${(128 / Math.max(6, texto.length)).toFixed(1)}vw, 13rem)` }}>{texto}</h1>
           </Esfera>
           <div className="controles">
@@ -43,9 +59,14 @@ export default function Demo() {
             <label>Velocidad <output>{velocidad}</output>
               <input type="range" min={0} max={4} step={0.5} value={velocidad} onChange={(e) => setVelocidad(+e.target.value)} />
             </label>
-            <fieldset><legend>Punto</legend>
-              {PUNTOS.map((c) => <button key={c} type="button" aria-label={`Color ${c}`} aria-pressed={c === punto} onClick={() => setPunto(c)} style={{ background: c }} />)}
-            </fieldset>
+            <div className="colores">
+              {(Object.keys(COLORES) as Parte[]).map((p) => (
+                <label key={p}>{p[0].toUpperCase() + p.slice(1)}
+                  <input type="color" value={color[p]} onChange={(e) => setColor({ ...color, [p]: e.target.value })} />
+                </label>
+              ))}
+            </div>
+            <button type="button" className="copiar" onClick={copiar}>{copiado ? "Copiado" : "Copiar código"}</button>
           </div>
         </div>
       </div>

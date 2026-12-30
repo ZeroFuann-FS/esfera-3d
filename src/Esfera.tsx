@@ -37,6 +37,7 @@ export default function Esfera({
 }: EsferaProps) {
   const atras = useRef<HTMLCanvasElement>(null);
   const frente = useRef<HTMLCanvasElement>(null);
+  const pintarDe = useRef<((metal: string, punto: string) => void) | null>(null);
 
   useEffect(() => {
     const lienzo = frente.current!, caja = lienzo.parentElement!;
@@ -72,7 +73,8 @@ export default function Esfera({
       return { eje, f };
     });
     const bola = new Mesh(new SphereGeometry(0.062, 24, 24), new MeshBasicMaterial({ color: punto, toneMapped: false }));
-    bola.add(new PointLight(punto, 5, 3)); grupo.add(bola);
+    const luz = new PointLight(punto, 5, 3);
+    bola.add(luz); grupo.add(bola);
 
     let radio = 1, a = avance?.current ?? 0, tiempo = 1, antes = 0;
     const medir = () => {
@@ -120,18 +122,23 @@ export default function Esfera({
     const mira = new IntersectionObserver(([e]) => { visible = e.isIntersecting; arrancar(); });
     const tam = new ResizeObserver(() => { medir(); pintar(); });
     medir(); arrancar();
+    pintarDe.current = (m, p) => { material.color.set(m); bola.material.color.set(p); luz.color.set(p); if (quieta) pintar(); };
     mira.observe(caja); tam.observe(caja);
     addEventListener("pointermove", mover, { passive: true });
     document.addEventListener("visibilitychange", arrancar);
 
     return () => {
+      pintarDe.current = null;
       cancelAnimationFrame(id); mira.disconnect(); tam.disconnect();
       removeEventListener("pointermove", mover); document.removeEventListener("visibilitychange", arrancar);
       for (const { eje } of lista) (eje.children[0] as Mesh).geometry.dispose();
       bola.geometry.dispose(); bola.material.dispose(); material.dispose();
       for (const { render, reflejo } of mitades) { reflejo.dispose(); render.dispose(); }
     };
-  }, [avance, anillos, grosor, metal, punto, tamano, velocidad]);
+  }, [avance, anillos, grosor, tamano, velocidad]);
+
+  // Los colores se cambian aparte, sin volver a armar la escena
+  useEffect(() => pintarDe.current?.(metal, punto), [metal, punto]);
 
   return (
     <div className={className} style={{ position: "relative", isolation: "isolate", ...style }}>

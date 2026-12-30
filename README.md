@@ -1,14 +1,12 @@
 # Esfera 3D
 
-Anillos de metal que atraviesan tu nombre y se abren cuando bajas. La hice para la portada de [mi portafolio](https://zerofuann.vercel.app), me gustó mucho cómo quedó y la saqué aparte para que cualquiera la pueda usar en su página.
+Anillos de metal que atraviesan tu nombre y se abren cuando bajas. La hice para la portada de mi portafolio, me gustó mucho cómo quedó y la saqué aparte para que cualquiera la pueda usar en su página.
 
 ![El nombre ZeroFuann atravesado por anillos 3D que se abren y se cierran al bajar](img/esfera.gif)
 
-### [Pruébala con tu nombre](https://esfera-3d.vercel.app)
+<p><a href="https://esfera-3d.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="img/botones/demo-dark.svg"><img src="img/botones/demo-light.svg" alt="Pruébala con tu nombre: Escoge los colores y copia el código" width="50%"></picture></a><a href="src/Esfera.tsx"><picture><source media="(prefers-color-scheme: dark)" srcset="img/botones/archivo-dark.svg"><img src="img/botones/archivo-light.svg" alt="Esfera.tsx: El único archivo que necesitas" width="50%"></picture></a></p>
 
 **Hecha con** React, TypeScript y three.js.
-
-[Cómo funciona](#cómo-funciona) · [Ponla en tu página](#ponla-en-tu-página) · [Que se abra al bajar](#que-se-abra-al-bajar) · [Cámbiala a tu gusto](#cámbiala-a-tu-gusto)
 
 ## Cómo funciona
 
@@ -29,7 +27,7 @@ npm install three
 npm install -D @types/three   # solo si usas TypeScript
 ```
 
-**2.** Copia el archivo [`src/Esfera.tsx`](src/Esfera.tsx) a tu proyecto. Es el único que necesitas.
+**2.** Copia el archivo `src/Esfera.tsx` a tu proyecto. Es el único que necesitas.
 
 **3.** Ponle adentro lo que quieres que atraviese:
 
@@ -79,7 +77,15 @@ Uso `useRef` y no `useState` porque con un estado React volvería a dibujar todo
 | `velocidad` | Con `0` se queda quieta | `1` |
 | `avance` | Qué tan abierta está, de 0 a 1 | cerrada |
 
-En la [demo](https://esfera-3d.vercel.app) puedes mover los anillos, el grosor, la velocidad y el punto antes de copiar nada.
+El color del texto y el del fondo van en `style`, como en cualquier etiqueta:
+
+```tsx
+<Esfera metal="#d9a441" punto="#ff3355" style={{ height: "100vh", background: "#f2ede4", color: "#1a1a1a" }}>
+  <h1>Tu nombre</h1>
+</Esfera>
+```
+
+No tienes que adivinar los códigos: en la demo escoges los colores que quieras, lo ves al momento y con **Copiar código** te llevas todo ya puesto.
 
 ## Lo que ya trae resuelto
 
@@ -101,6 +107,8 @@ npm run dev
 
 ## Licencia
 
-MIT: úsala, cámbiala y publícala. Si la pones en tu página, me encantaría verla: estoy en Instagram como [@zerofuann.dev](https://www.instagram.com/zerofuann.dev).
+MIT: úsala, cámbiala y publícala. Si la pones en tu página, me encantaría verla.
 
 Dirigida por mí, programada con herramientas de IA.
+
+<p><a href="https://zerofuann.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="img/botones/portafolio-dark.svg"><img src="img/botones/portafolio-light.svg" alt="Mi portafolio: Aquí la uso yo" width="50%"></picture></a><a href="https://www.instagram.com/zerofuann.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="img/botones/instagram-dark.svg"><img src="img/botones/instagram-light.svg" alt="Instagram: @zerofuann.dev" width="50%"></picture></a></p>
