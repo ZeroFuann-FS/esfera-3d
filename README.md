@@ -2,6 +2,8 @@
 
 Anillos de metal que atraviesan tu nombre y se abren cuando bajas. La hice para la portada de [mi portafolio](https://zerofuann.vercel.app) y aquí está suelta, para que la uses en tu página.
 
+**[Pruébala en vivo](https://esfera-3d.vercel.app)**
+
 ![El nombre ZeroFuann atravesado por anillos 3D que se abren y se cierran al bajar](img/esfera.gif)
 
 **Hecha con** React, TypeScript y three.js.
