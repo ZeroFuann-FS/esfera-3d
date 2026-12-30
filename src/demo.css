@@ -1,0 +1,22 @@
+:root { color-scheme: dark; --bg: #0a0a0b; --tx: #f4f4f5; --suave: #b4b4ba; --tenue: #8e8e93; --linea: #2b2b2e; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--tx); font: 16px/1.5 "Archivo Variable", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+.zona { height: 220svh; }
+.escena { position: sticky; top: 0; height: 100svh; display: grid; grid-template-rows: 1fr auto; overflow: hidden; }
+h1 { font-weight: 800; font-variation-settings: "wdth" 120; letter-spacing: -.055em; line-height: 1; white-space: nowrap; }
+.controles { position: relative; z-index: 3; display: flex; flex-wrap: wrap; justify-content: center; align-items: end; gap: 16px 32px; padding: 20px; border-top: 1px solid var(--linea); }
+label, legend { font-size: 15px; color: var(--suave); }
+output { color: var(--tx); font-variant-numeric: tabular-nums; }
+input { display: block; width: 150px; height: 32px; margin-top: 4px; accent-color: var(--tx); }
+.nombre input { width: 210px; height: 40px; padding: 0; border: 0; border-bottom: 1px solid var(--tenue); background: none; color: var(--tx); font: inherit; font-size: 18px; outline: none; }
+.nombre input:focus { border-color: var(--tx); }
+fieldset { border: 0; padding: 0; }
+fieldset button { width: 28px; height: 28px; margin: 6px 12px 0 0; border: 0; border-radius: 50%; cursor: pointer; outline-offset: 3px; }
+fieldset button[aria-pressed="true"] { outline: 2px solid var(--tx); }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 40px; padding: 48px 24px; border-top: 1px solid var(--linea); color: var(--tenue); }
+a { color: var(--tx); margin-left: 24px; text-underline-offset: 5px; } a:first-child { margin-left: 0; }
+@media (max-width: 700px) {
+  .controles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; padding: 14px 20px; }
+  fieldset button { width: 24px; height: 24px; margin-right: 8px; }
+  .nombre { grid-column: 1 / -1; } .nombre input, input { width: 100%; }
+}
